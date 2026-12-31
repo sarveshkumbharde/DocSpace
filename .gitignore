@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.pem
+*.crt
+*.key
+*.log
+.local/
+coverage/

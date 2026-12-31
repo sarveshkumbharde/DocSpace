@@ -1,0 +1,56 @@
+{
+  "name": "docspace",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15 <23"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx server/src/dev.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && tsc -p tsconfig.server.json && vite build",
+    "start": "node --env-file-if-exists=.env dist/server/src/index.js",
+    "test": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run",
+    "db:check": "node --env-file-if-exists=.env --import tsx server/src/setup.ts check",
+    "db:migrate": "node --env-file-if-exists=.env --import tsx server/src/setup.ts migrate",
+    "db:seed": "node --env-file-if-exists=.env --import tsx server/src/setup.ts seed"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.109.0",
+    "@tiptap/core": "^3.35.4",
+    "@tiptap/pm": "^3.35.4",
+    "@tiptap/react": "^3.35.4",
+    "@tiptap/starter-kit": "^3.35.4",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.98.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "5.9",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
+  }
+}
